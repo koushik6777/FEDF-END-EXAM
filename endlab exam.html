@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Marks</title>
+<style>
+table { border-collapse: collapse; width: 50%; margin-top: 10px; }
+th, td { border: 1px solid black; padding: 6px; text-align: center; }
+th { cursor: pointer; background: #eee; }
+</style>
+</head>
+<body>
+
+<h3>Student Marks Table</h3>
+
+Subject:
+<select id="sub" onchange="filterTable()">
+  <option value="all">All</option>
+  <option value="Math">Math</option>
+  <option value="Science">Science</option>
+  <option value="English">English</option>
+</select>
+
+Min:
+<input type="number" id="min" oninput="filterTable()" style="width:60px;">
+Max:
+<input type="number" id="max" oninput="filterTable()" style="width:60px;">
+
+<table id="t">
+<thead>
+<tr>
+  <th onclick="sortTable(0)">Name</th>
+  <th onclick="sortTable(1)">Subject</th>
+  <th onclick="sortTable(2)">Marks</th>
+</tr>
+</thead>
+<tbody id="body"></tbody>
+</table>
+
+<script>
+let data = [
+ {name:"Kiran", sub:"Math", mark:78},
+ {name:"Priya", sub:"Science", mark:92},
+ {name:"Rahul", sub:"English", mark:85},
+ {name:"Asha", sub:"Math", mark:66},
+ {name:"Ravi", sub:"Science", mark:74}
+];
+
+let asc = true;
+
+function load(d){
+ body.innerHTML="";
+ d.forEach(s=>{
+   body.innerHTML += `<tr><td>${s.name}</td><td>${s.sub}</td><td>${s.mark}</td></tr>`;
+ });
+}
+
+function sortTable(col){
+ let sorted = [...data];
+ sorted.sort((a,b)=>{
+   let A=[a.name,a.sub,a.mark][col];
+   let B=[b.name,b.sub,b.mark][col];
+   return asc ? (A>B)-(A<B) : (A<B)-(A>B);
+ });
+ asc=!asc;
+ load(sorted);
+}
+
+function filterTable(){
+ let s = sub.value;
+ let mn = min.value;
+ let mx = max.value;
+
+ let f = data.filter(x =>
+   (s=="all" || x.sub==s) &&
+   (mn=="" || x.mark>=mn) &&
+   (mx=="" || x.mark<=mx)
+ );
+ load(f);
+}
+
+load(data);
+</script>
+
+</body>
+</html>     
